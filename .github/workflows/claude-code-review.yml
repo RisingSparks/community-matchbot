@@ -67,7 +67,7 @@ jobs:
           # or https://code.claude.com/docs/en/cli-reference for available options
 
       - name: Fail if no review comment was posted
-        if: always() && steps.review-start.outcome == 'success'
+        if: ${{ !cancelled() && steps.review-start.outcome == 'success' }}
         env:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.number }}
